@@ -1,3 +1,4 @@
+// 1단계: closed model 기본 (VU 10명이 1초 간격으로 요청)
 import http from "k6/http";
 import { check, sleep } from "k6";
 

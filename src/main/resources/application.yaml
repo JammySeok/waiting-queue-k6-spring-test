@@ -1,3 +1,9 @@
+server:
+  tomcat:
+    threads:
+      # 처리 한계를 일부러 작게 제한 (스레드 10개 ÷ 요청당 0.2초 -> 초당 50개)
+      max: 10
+
 spring:
   application:
     name: waiting-queue-k6-spring-test

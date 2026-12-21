@@ -1,3 +1,4 @@
+// 1단계: closed model 최대 처리량 (sleep 없이 VU 10명이 쉬지 않고 요청)
 import http from "k6/http";
 import { check } from "k6";
 
@@ -13,7 +14,6 @@ export const options = {
     },
 };
 
-// sleep 없이 응답을 받자마자 다음 요청 (closed model 최대 처리량 측정)
 export default function () {
     const res = http.get(`${BASE_URL}/ping`);
 
