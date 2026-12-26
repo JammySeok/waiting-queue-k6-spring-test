@@ -27,7 +27,7 @@ export const options = {
 };
 
 export default function () {
-    const res = http.post(`${BASE_URL}/enter`);
+    const res = http.post(`${BASE_URL}/enter/direct`);
 
     check(res, {
         "status is 200": (r) => r.status === 200,

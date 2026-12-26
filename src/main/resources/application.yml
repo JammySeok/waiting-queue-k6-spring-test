@@ -7,3 +7,7 @@ server:
 spring:
   application:
     name: waiting-queue-k6-spring-test
+
+queue:
+  admit-interval: 1s  # 입장 허용 주기
+  admit-count: 40  # 한 번에 입장시킬 인원 (초당 40명, 서버 한계 50보다 여유 있게)

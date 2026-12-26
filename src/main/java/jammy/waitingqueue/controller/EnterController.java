@@ -1,16 +1,29 @@
 package jammy.waitingqueue.controller;
 
+import jammy.waitingqueue.service.QueueService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
+@RequiredArgsConstructor
 public class EnterController {
 
-    @PostMapping("/enter")
-    public String enter() throws InterruptedException {
-        // 대기열로 보호할 대상 API. 로직 처리 시간 200ms를 흉내 냄
-        Thread.sleep(200);
+    private final QueueService queueService;
 
+    @PostMapping("/enter/direct")
+    public String simpleEnter() throws InterruptedException {
+        Thread.sleep(200);
+        return "enter";
+    }
+
+    // 대기열 입장
+    @PostMapping("/enter/queued")
+    public String queueEnter(@RequestParam("userId") String userId) throws InterruptedException {
+        // 대기열 검증
+        queueService.consumeActive(userId);
+        Thread.sleep(200);
         return "enter";
     }
 }
